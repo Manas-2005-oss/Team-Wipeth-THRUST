@@ -11,9 +11,18 @@ from llm.routes import router as llm_router
 
 app = FastAPI()
 
+# Comma-separated URLs in Render, e.g.:
+# FRONTEND_URLS=http://localhost:5173,https://your-thrust-app.vercel.app
+raw_origins = os.getenv(
+    "FRONTEND_URLS",
+    "http://localhost:5173,http://127.0.0.1:5173",
+)
+allowed_origins = [origin.strip().rstrip("/") for origin in raw_origins.split(",") if origin.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",  # Optional: covers Vercel preview URLs automatically
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
