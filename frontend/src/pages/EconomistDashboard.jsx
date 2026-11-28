@@ -12,7 +12,7 @@ import SectorContributionChart from "../components/graphs/SectorContributionChar
 import GDPGrowthChart from "../components/graphs/GDPGrowthChart";
 import PolicyImpactChart from "../components/graphs/PolicyImpactChart";
 import LaborMarketChart from "../components/graphs/LaborMarketChart";
-
+import { API_BASE_URL } from "../api";
 import {
   saveLLMSession,
   getLLMHistory,
@@ -130,7 +130,7 @@ export default function EconomistDashboard() {
     setLoading(true);
     try {
       const response = await fetch(
-        "http://localhost:8000/simulate-policy",
+        `${API_BASE_URL}/simulate-policy`,
         {
           method: "POST",
           headers: {

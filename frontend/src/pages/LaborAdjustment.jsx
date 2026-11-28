@@ -1,5 +1,6 @@
  import { useState } from "react";
 import Navbar from "../components/Navbar";
+import { API_BASE_URL } from "../api";
 import {
   PieChart,
   Pie,
@@ -51,7 +52,7 @@ export default function LaborAdjustment() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://127.0.0.1:8000/simulate", {
+      const response = await fetch(`${API_BASE_URL}/simulate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(inputs),

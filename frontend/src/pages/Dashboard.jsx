@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import LeftPanel from "../components/LeftPanel";
 import ResultsPanel from "../components/ResultPanel";
 import SimulationHistory from "../components/SimulationHistory";
+import { API_BASE_URL } from "../api";
 
 
 import {
@@ -39,7 +40,7 @@ export default function Dashboard() {
       setError(null);
 
       // 1️⃣ Run Simulation
-      const response = await fetch("http://127.0.0.1:8000/simulate", {
+      const response = await fetch(`${API_BASE_URL}/simulate`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -69,7 +70,7 @@ export default function Dashboard() {
 
       // 2️⃣ Save Scenario to FastAPI
       await fetch(
-        `http://127.0.0.1:8000/save_scenario/Scenario_${Date.now()}`,
+        `${API_BASE_URL}/save_scenario/Scenario_${Date.now()}`,
         {
           method: "POST",
           headers: {

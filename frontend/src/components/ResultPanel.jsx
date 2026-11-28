@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import { API_BASE_URL } from "../api";
 import SAMDiagram from "./SAMDiagram";
 import PolicySummary from "./PolicySummary";
 import ConvergenceChart from "./ConvergenceChart";
@@ -62,7 +62,7 @@ export default function ResultsPanel({ results }) {
     const fetchComparison = async () => {
       try {
         const res = await fetch(
-          "http://127.0.0.1:8000/compare"
+          `${API_BASE_URL}/compare`,
         );
 
         if (!res.ok) return;
