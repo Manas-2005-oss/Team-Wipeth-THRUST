@@ -1,22 +1,22 @@
 # Node
 node_modules/
 .pnpm-store/
+dist/
+build/
 
 # Python
+.venv/
 venv/
 __pycache__/
 *.pyc
-.env
-
-# Build
-dist/
-build/
 
 # Logs
 *.log
 
-# Environment
+# Environment variables / secrets
 .env
+.env.*
+!.env.example
 
 # IDE
 .vscode/
@@ -26,23 +26,5 @@ build/
 .DS_Store
 Thumbs.db
 
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Node
-node_modules/
-dist/
-
-# Python
-venv/
-.venv/
-__pycache__/
-*.pyc
-
 # Generated files
 Outputs/
-
-# Docker
-*.log
