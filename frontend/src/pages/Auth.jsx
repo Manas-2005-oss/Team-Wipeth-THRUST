@@ -57,7 +57,7 @@ export default function Auth() {
 
           opacity: 0.045;
 
-          top: -275px;
+          top: -275px
           right: -165px;
 
           pointer-events: none;
@@ -189,133 +189,7 @@ export default function Auth() {
            PROFILE
         ====================================================== */
 
-        .auth-profile {
-          position: relative;
-
-          width: 45px;
-          height: 45px;
-
-          border-radius: 50%;
-
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          border:
-            1.5px solid
-            #121358;
-
-          background: #FFF7F3;
-
-          color: #121358;
-
-          font-family:
-            Georgia,
-            "Times New Roman",
-            serif;
-
-          font-size: 14px;
-
-          font-weight: 700;
-
-          box-shadow:
-            0 6px 18px
-            rgba(18, 19, 88, 0.10);
-
-          cursor: default;
-
-          transition:
-            transform .4s
-              cubic-bezier(
-                .22,
-                1,
-                .36,
-                1
-              ),
-            background .35s ease,
-            color .35s ease,
-            box-shadow .4s ease;
-        }
-
-
-        .auth-profile::before {
-          content: "";
-
-          position: absolute;
-
-          inset: -5px;
-
-          border-radius: 50%;
-
-          border:
-            1px solid
-            #121358;
-
-          opacity: .10;
-
-          transform: scale(.94);
-
-          transition:
-            transform .45s
-              cubic-bezier(
-                .22,
-                1,
-                .36,
-                1
-              ),
-            opacity .4s ease;
-        }
-
-
-        .auth-profile::after {
-          content: "";
-
-          position: absolute;
-
-          width: 4px;
-          height: 4px;
-
-          top: 7px;
-          right: 8px;
-
-          border-radius: 50%;
-
-          background: #121358;
-
-          opacity: .7;
-
-          transition:
-            background .35s ease,
-            transform .35s ease;
-        }
-
-
-        .auth-profile:hover {
-          transform: translateY(-2px);
-
-          background: #121358;
-
-          color: #FFF7F3;
-
-          box-shadow:
-            0 12px 26px
-            rgba(18, 19, 88, .17);
-        }
-
-
-        .auth-profile:hover::before {
-          transform: scale(1.07);
-
-          opacity: .17;
-        }
-
-
-        .auth-profile:hover::after {
-          background: #FFF7F3;
-
-          transform: scale(1.25);
-        }
-
+        
 
         /* =====================================================
            MAIN
@@ -1481,27 +1355,7 @@ export default function Auth() {
         </motion.div>
 
 
-        <motion.div
-          className="auth-profile"
-
-          initial={{
-            opacity: 0,
-            scale: 0.9,
-          }}
-
-          animate={{
-            opacity: 1,
-            scale: 1,
-          }}
-
-          transition={{
-            duration: 0.45,
-            delay: 0.12,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          V
-        </motion.div>
+      
 
       </header>
 
